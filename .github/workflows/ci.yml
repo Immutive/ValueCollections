@@ -103,3 +103,25 @@ jobs:
           retention-days: 7
           path: artifacts/release/
           if-no-files-found: error
+
+  alpha-api-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          global-json-file: global.json
+      - name: Verify published alpha assets and compare an isolated development build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          baseline="$RUNNER_TEMP/alpha-baseline"
+          gh release download v0.1.0-alpha.1 --repo Immutive/ValueCollections --dir "$baseline"
+          (cd "$baseline" && sha256sum --check SHA256SUMS)
+          unset GH_TOKEN
+          sed -i 's|<Version>0.1.0-alpha.1</Version>|<Version>0.1.0-compat.1</Version>|' Directory.Build.props
+          python3 eng/validate.py --baseline "$baseline/Immutive.ValueCollections.0.1.0-alpha.1.nupkg"
