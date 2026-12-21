@@ -28,4 +28,25 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import json
+
+    baseline = None
+    for i, mode in enumerate("ABBA", 1):
+        start = time.monotonic()
+        if mode == "A":
+            code = run("Framework", "eng/validate.py", "--legacy") or run(
+                "trim/AOT", "eng/check_aot.py", "artifacts", "--candidate-report",
+                "artifacts/verification.json", "--rid", "win-x64")
+        else:
+            code = main()
+        if code:
+            raise SystemExit(code)
+        duration = time.monotonic() - start
+        report = json.loads((ROOT / "artifacts/legacy-verification.json").read_text(encoding="utf-8"))
+        key = (report["package_sha256"], report["commit"], report["consumer"]["contract_checks"],
+               report["consumer"]["analyzer"], report["tests"]["counters"])
+        if baseline is None:
+            baseline = key
+        if key != baseline or report["status"] != "passed":
+            raise RuntimeError("同じ候補の検査結果が一致しません")
+        print(f"CYCLE14 {i} {mode} {duration:.3f} {key[0]}", flush=True)
