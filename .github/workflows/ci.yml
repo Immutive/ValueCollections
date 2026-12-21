@@ -97,6 +97,15 @@ jobs:
             artifacts/legacy-test-results/**
           if-no-files-found: error
 
+      - name: Keep independent timing trial reports outside the release inputs
+        uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: cycle-trials
+          retention-days: 7
+          path: artifacts/cycle-evidence/
+          if-no-files-found: error
+
   release-preflight:
     needs: [verify, legacy]
     runs-on: ubuntu-latest

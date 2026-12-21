@@ -31,7 +31,7 @@ if __name__ == "__main__":
     import json
 
     baseline = None
-    for i, mode in enumerate("ABBA", 1):
+    for i, mode in enumerate("BAAB", 1):
         start = time.monotonic()
         if mode == "A":
             code = run("Framework", "eng/validate.py", "--legacy") or run(
@@ -49,4 +49,11 @@ if __name__ == "__main__":
             baseline = key
         if key != baseline or report["status"] != "passed":
             raise RuntimeError("同じ候補の検査結果が一致しません")
+        # 各回の TRX と報告をまとめて保存。通常の検証先には最後の並列実行だけを残す。
+        if i < 4:
+            home = ROOT / "artifacts"
+            archive = home / "cycle-evidence" / str(i) / "artifacts"
+            archive.mkdir(parents=True)
+            for filename in ("legacy-test-results", "legacy-verification.json"):
+                (home / filename).rename(archive / filename)
         print(f"CYCLE14 {i} {mode} {duration:.3f} {key[0]}", flush=True)
