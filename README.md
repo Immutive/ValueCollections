@@ -1,5 +1,7 @@
 # Immutive.ValueCollections
 
+> **Development has moved to [Immutive/Immutive](https://github.com/Immutive/Immutive/tree/main/products/ValueCollections).** Please file [new issues and pull requests](https://github.com/Immutive/Immutive/issues) there. Follow the [ValueCollections roadmap](https://github.com/Immutive/Immutive/issues/17) for current work. This repository preserves earlier discussions and releases.
+
 Immutable .NET collections with explicit value equality and selectable storage.
 
 [日本語](README.ja.md) · [API contracts](docs/en/api.md) · [Complexity and memory](docs/en/complexity.md) · [Benchmarks](docs/en/benchmarks.md) · [Quality by version](docs/en/quality.md) · [Development](docs/en/development.md)
