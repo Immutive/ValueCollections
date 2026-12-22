@@ -1,5 +1,7 @@
 # Immutive.ValueCollections
 
+**開発先を移行しました。** ValueCollections の[コード](https://github.com/Immutive/Immutive/tree/main/products/ValueCollections)・[新規 Issue と PR](https://github.com/Immutive/Immutive/issues)・[今後の計画](https://github.com/Immutive/Immutive/issues/17)は Immutive/Immutive で管理しています。このリポジトリには移行前の記録と公開済みの配布物を残します。
+
 値の等価性を持ち、用途に応じて内部表現を選べる.NETのイミュータブルコレクションです。
 
 [English](README.md) · [API契約](docs/ja/api.md) · [計算量とメモリ](docs/ja/complexity.md) · [ベンチマーク・競合比較](docs/ja/benchmarks.md) · [版別の品質報告](docs/ja/quality.md) · [開発](docs/ja/development.md)
